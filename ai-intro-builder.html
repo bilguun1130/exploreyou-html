@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prep Your 30-Second Intro Using AI | SkillForgeAI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #2d2d2d;
+            padding: 16px 30px;
+            border-radius: 50px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .brand-text {
+            font-size: 20px;
+            font-weight: 600;
+            color: #e0e0e0;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #fff;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, #FFA500 0%, #FF6B00 100%);
+            color: #000;
+            padding: 10px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(255, 165, 0, 0.3);
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, rgba(255, 165, 0, 0.12) 0%, rgba(255, 107, 0, 0.08) 100%);
+            border: 1px solid rgba(255, 165, 0, 0.2);
+            border-radius: 20px;
+            padding: 24px 32px;
+            margin-bottom: 30px;
+        }
+
+        .welcome-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .welcome-text h2 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .welcome-text p {
+            color: #bbb;
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .progress-stats {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: #FFA500;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .stat-divider {
+            width: 1px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .main-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(30px);
+            border-radius: 24px;
+            padding: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .task-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .task-badge {
+            display: inline-block;
+            background: rgba(255, 165, 0, 0.15);
+            color: #FFA500;
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 165, 0, 0.3);
+            letter-spacing: 0.3px;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+            line-height: 1.2;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #999;
+            font-size: 17px;
+            font-weight: 400;
+        }
+
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.08);
+            height: 6px;
+            border-radius: 10px;
+            margin: 35px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #FFFF00 0%, #FFA500 50%, #FF4500 100%);
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 10px;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .step-content {
+            margin: 30px 0;
+        }
+
+        .input-group {
+            margin-bottom: 28px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 500;
+            color: #e0e0e0;
+            font-size: 15px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 16px 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: #fff;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #FFA500;
+            background: rgba(255, 165, 0, 0.08);
+            box-shadow: 0 0 0 3px rgba(255, 165, 0, 0.1);
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #666;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+            line-height: 1.6;
+        }
+
+        .first-time-banner {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 165, 0, 0.1) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .banner-icon {
+            font-size: 28px;
+            line-height: 1;
+        }
+
+        .banner-content {
+            flex: 1;
+        }
+
+        .banner-content strong {
+            color: #FFD700;
+            font-size: 16px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .banner-content p {
+            color: #ccc;
+            margin: 0;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .tips-box {
+            background: rgba(255, 255, 255, 0.04);
+            border-left: 3px solid #FFA500;
+            padding: 22px 24px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        .tips-box h3 {
+            color: #FFA500;
+            margin-bottom: 14px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .tips-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .tips-box li {
+            padding: 10px 0;
+            padding-left: 28px;
+            position: relative;
+            color: #bbb;
+            line-height: 1.6;
+        }
+
+        .tips-box li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #FFA500;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .prompt-box {
+            background: rgba(255, 165, 0, 0.08);
+            border: 1px solid rgba(255, 165, 0, 0.3);
+            border-radius: 16px;
+            padding: 24px;
+            margin: 25px 0;
+        }
+
+        .prompt-label {
+            color: #FFA500;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+        }
+
+        .prompt-label::before {
+            content: '🤖';
+            font-size: 20px;
+        }
+
+        .prompt-text {
+            color: #ccc;
+            line-height: 1.7;
+            font-size: 14px;
+            font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 12px;
+        }
+
+        .ai-output {
+            background: linear-gradient(135deg, rgba(255, 255, 0, 0.08) 0%, rgba(255, 165, 0, 0.08) 100%);
+            border: 2px solid rgba(255, 165, 0, 0.4);
+            border-radius: 16px;
+            padding: 28px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .ai-output::before {
+            content: 'AI Generated';
+            position: absolute;
+            top: -12px;
+            left: 24px;
+            background: linear-gradient(135deg, #FFA500 0%, #FF6B00 100%);
+            color: #000;
+            padding: 5px 16px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .output-text {
+            color: #f0f0f0;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 35px;
+            justify-content: space-between;
+        }
+
+        button {
+            padding: 16px 32px;
+            border-radius: 12px;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #FFA500 0%, #FF6B00 100%);
+            color: #000;
+            flex: 1;
+            box-shadow: 0 4px 12px rgba(255, 165, 0, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 165, 0, 0.35);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-copy {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 12px 24px;
+            font-size: 14px;
+        }
+
+        .btn-copy:hover {
+            background: rgba(255, 165, 0, 0.15);
+            border-color: rgba(255, 165, 0, 0.4);
+        }
+
+        .example-intros {
+            display: grid;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .example-card {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 20px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .example-card:hover {
+            background: rgba(255, 165, 0, 0.08);
+            border-color: rgba(255, 165, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .example-card strong {
+            color: #FFA500;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        .example-card p {
+            color: #bbb;
+            line-height: 1.7;
+        }
+
+        .completion-screen {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .completion-screen h2 {
+            font-size: 34px;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .celebration {
+            font-size: 72px;
+            margin-bottom: 20px;
+            animation: bounce 1s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .xp-earned {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .xp-badge {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 165, 0, 0.15) 100%);
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            border-radius: 16px;
+            padding: 20px 32px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .xp-icon {
+            font-size: 40px;
+            line-height: 1;
+        }
+
+        .xp-details {
+            text-align: left;
+        }
+
+        .xp-amount {
+            font-size: 28px;
+            font-weight: 700;
+            color: #FFD700;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .xp-label {
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .step-indicator {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 16px;
+            }
+
+            header {
+                padding: 14px 20px;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .main-card {
+                padding: 30px 24px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .task-badge {
+                font-size: 12px;
+                padding: 8px 18px;
+            }
+
+            .button-group {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .btn-secondary {
+                order: 2;
+            }
+
+            .btn-primary {
+                order: 1;
+            }
+
+            .welcome-banner {
+                padding: 20px;
+            }
+
+            .welcome-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+
+            .progress-stats {
+                width: 100%;
+                justify-content: space-around;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <span class="brand-text">SkillForgeAI®</span>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link">Problem</a>
+                <a href="#" class="nav-link">Solution</a>
+                <a href="#" class="nav-link">Our Science</a>
+                <a href="#" class="nav-link">Success Stories</a>
+                <a href="#" class="btn-login">
+                    Log In
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-top: 1px;">
+                        <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </a>
+            </nav>
+        </header>
+
+        <div class="welcome-banner">
+            <div class="welcome-content">
+                <div class="welcome-text">
+                    <h2>Welcome Alex 👋</h2>
+                    <p>You're on Day 1 of your Career Simulation journey. Let's learn how to use AI effectively.</p>
+                </div>
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">1</div>
+                        <div class="stat-label">Day</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">0/5</div>
+                        <div class="stat-label">Tasks</div>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <div class="stat-number">0</div>
+                        <div class="stat-label">XP</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-card">
+            <div class="task-header">
+                <div class="task-badge">🎯 First Task • AI Learning Module</div>
+                <h1>Prep Your 30-Second Intro Using AI</h1>
+                <p class="subtitle">Learn how to craft a professional introduction with AI assistance</p>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <div class="step-indicator" id="stepIndicator">Step 1 of 4</div>
+
+            <div class="step active" id="step1">
+                <div class="first-time-banner">
+                    <div class="banner-icon">💡</div>
+                    <div class="banner-content">
+                        <strong>New to AI-powered learning?</strong>
+                        <p>Don't worry! We'll guide you through each step. This task will teach you how to use AI tools effectively in professional settings.</p>
+                    </div>
+                </div>
+                
+                <div class="step-content">
+                    <h2 style="margin-bottom: 20px;">Step 1: Tell Us About Yourself</h2>
+                    <p style="color: #aaa; margin-bottom: 30px;">First, let's collect the key information that will make your intro stand out.</p>
+
+                    <div class="input-group">
+                        <label>Your Name</label>
+                        <input type="text" id="userName" placeholder="e.g., Emma Rodriguez" value="">
+                    </div>
+
+                    <div class="input-group">
+                        <label>Current Role/Status</label>
+                        <input type="text" id="userRole" placeholder="e.g., Computer Science Student at Stanford" value="">
+                    </div>
+
+                    <div class="input-group">
+                        <label>What's Your Background or Interest Area?</label>
+                        <textarea id="userBackground" placeholder="e.g., Passionate about AI and machine learning, previously interned at a healthcare tech startup..."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label>What Are You Looking For? (Networking goal)</label>
+                        <input type="text" id="userGoal" placeholder="e.g., Seeking opportunities in AI research or product management" value="">
+                    </div>
+
+                    <div class="tips-box">
+                        <h3>Pro Tips for Your Input</h3>
+                        <ul>
+                            <li>Be specific about your interests and skills</li>
+                            <li>Mention any unique experiences or achievements</li>
+                            <li>Think about what makes you memorable</li>
+                        </ul>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn-primary" onclick="goToStep(2)">Continue to AI Prompt →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step" id="step2">
+                <div class="step-content">
+                    <h2 style="margin-bottom: 20px;">Step 2: Craft Your AI Prompt</h2>
+                    <p style="color: #aaa; margin-bottom: 30px;">Learn how to ask AI effectively. A good prompt gets better results.</p>
+
+                    <div class="prompt-box">
+                        <div class="prompt-label">Your AI Prompt</div>
+                        <div class="prompt-text" id="generatedPrompt"></div>
+                    </div>
+
+                    <div class="tips-box">
+                        <h3>What Makes a Good AI Prompt?</h3>
+                        <ul>
+                            <li>Be clear about the format (30 seconds, professional tone)</li>
+                            <li>Provide context and relevant details</li>
+                            <li>Specify the purpose (business meeting, networking event)</li>
+                            <li>Ask for specific elements you want included</li>
+                        </ul>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn-secondary" onclick="goToStep(1)">← Back</button>
+                        <button class="btn-primary" onclick="goToStep(3)">Generate Introduction →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step" id="step3">
+                <div class="step-content">
+                    <h2 style="margin-bottom: 20px;">Step 3: Your AI-Generated Introduction</h2>
+                    <p style="color: #aaa; margin-bottom: 30px;">Here's what AI created based on your information. You can refine this further.</p>
+
+                    <div class="ai-output">
+                        <div class="output-text" id="aiOutput"></div>
+                    </div>
+
+                    <div style="text-align: right; margin-top: 15px;">
+                        <button class="btn-copy" onclick="copyToClipboard()">📋 Copy to Clipboard</button>
+                    </div>
+
+                    <div class="tips-box">
+                        <h3>How to Improve Your AI Output</h3>
+                        <ul>
+                            <li>Try adding more specific details to your prompt</li>
+                            <li>Ask AI to emphasize different aspects</li>
+                            <li>Request a different tone (more casual or formal)</li>
+                            <li>Have AI create multiple versions to compare</li>
+                        </ul>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn-secondary" onclick="goToStep(2)">← Back</button>
+                        <button class="btn-primary" onclick="goToStep(4)">See Examples & Complete →</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="step" id="step4">
+                <div class="step-content">
+                    <div class="completion-screen">
+                        <div class="celebration">🎉</div>
+                        <h2>Task Complete!</h2>
+                        <p style="color: #aaa; margin-bottom: 20px;">You've learned how to use AI to craft professional introductions.</p>
+                        
+                        <div class="xp-earned">
+                            <div class="xp-badge">
+                                <div class="xp-icon">⭐</div>
+                                <div class="xp-details">
+                                    <div class="xp-amount">+50 XP</div>
+                                    <div class="xp-label">First AI Task Completed</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-bottom: 20px;">Example Introductions from Other Careers</h3>
+                    <div class="example-intros">
+                        <div class="example-card">
+                            <strong>Marketing Professional</strong>
+                            <p>"Hi, I'm Sarah Chen, a digital marketing strategist with 5 years of experience in tech startups. I specialize in growth marketing and have helped three companies scale their user base by over 200%. Currently, I'm exploring opportunities in the SaaS space where I can blend data analytics with creative campaigns."</p>
+                        </div>
+                        <div class="example-card">
+                            <strong>Software Engineer</strong>
+                            <p>"I'm Alex Kumar, a full-stack developer passionate about building accessible web applications. I recently graduated from UC Berkeley and spent the last year working on an open-source project that helps nonprofits manage their volunteer networks. I'm looking to join a team that values both technical excellence and social impact."</p>
+                        </div>
+                        <div class="example-card">
+                            <strong>Medical Student</strong>
+                            <p>"Hello, I'm Jordan Lee, a third-year medical student at Johns Hopkins with a focus on emergency medicine. I've been volunteering in underserved communities and developing a mobile app to improve patient triage. I'm here to connect with others interested in healthcare innovation and digital health solutions."</p>
+                        </div>
+                    </div>
+
+                    <div class="tips-box">
+                        <h3>Key Takeaways</h3>
+                        <ul>
+                            <li>AI is a tool that needs good input to give good output</li>
+                            <li>Clear, specific prompts lead to better results</li>
+                            <li>You can iterate and refine AI-generated content</li>
+                            <li>Practice makes perfect, try different versions</li>
+                        </ul>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="btn-secondary" onclick="goToStep(1)">← Start Over</button>
+                        <button class="btn-primary" onclick="downloadIntro()">Download Your Intro</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 4;
+
+        function updateProgress() {
+            const progress = (currentStep / totalSteps) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('stepIndicator').textContent = `Step ${currentStep} of ${totalSteps}`;
+        }
+
+        function goToStep(step) {
+            document.getElementById('step' + currentStep).classList.remove('active');
+            currentStep = step;
+            document.getElementById('step' + currentStep).classList.add('active');
+            updateProgress();
+            
+            if (step === 2) {
+                generatePrompt();
+            } else if (step === 3) {
+                generateIntroduction();
+            }
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function generatePrompt() {
+            const name = document.getElementById('userName').value || 'your name';
+            const role = document.getElementById('userRole').value || 'your role';
+            const background = document.getElementById('userBackground').value || 'your background';
+            const goal = document.getElementById('userGoal').value || 'your goal';
+
+            const prompt = `Write a professional 30-second introduction for a business meeting. Include the following information:
+
+- Name: ${name}
+- Current role: ${role}
+- Background: ${background}
+- Networking goal: ${goal}
+
+Make it concise, engaging, and memorable. Focus on what makes this person unique and what value they bring. Use a confident but approachable tone.`;
+
+            document.getElementById('generatedPrompt').textContent = prompt;
+        }
+
+        function generateIntroduction() {
+            const name = document.getElementById('userName').value || 'Alex Johnson';
+            const role = document.getElementById('userRole').value || 'Product Manager at TechCorp';
+            const background = document.getElementById('userBackground').value || 'passionate about building user-centered products';
+            const goal = document.getElementById('userGoal').value || 'exploring opportunities in AI product development';
+
+            const intro = `Hi, I'm ${name}, a ${role}. I'm ${background}, and I've spent the last few years working at the intersection of technology and user experience. What drives me is creating products that solve real problems for people. Right now, I'm ${goal}, and I'm excited to connect with others who share a passion for innovation and impact.`;
+
+            document.getElementById('aiOutput').textContent = intro;
+        }
+
+        function copyToClipboard() {
+            const text = document.getElementById('aiOutput').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = event.target;
+                const originalText = btn.textContent;
+                btn.textContent = '✓ Copied!';
+                setTimeout(() => {
+                    btn.textContent = originalText;
+                }, 2000);
+            });
+        }
+
+        function downloadIntro() {
+            const name = document.getElementById('userName').value || 'Student';
+            const intro = document.getElementById('aiOutput').textContent;
+            const prompt = document.getElementById('generatedPrompt').textContent;
+            
+            const content = `MY 30-SECOND INTRODUCTION
+Generated by SkillForgeAI AI Learning Platform
+
+${intro}
+
+---
+
+THE AI PROMPT I USED:
+
+${prompt}
+
+---
+
+Tips for Next Time:
+- Be more specific about your unique skills
+- Mention concrete achievements or projects
+- Tailor your intro to your audience
+- Practice delivering it naturally`;
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${name.replace(/\s+/g, '_')}_30sec_intro.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        updateProgress();
+    </script>
+</body>
+</html>
